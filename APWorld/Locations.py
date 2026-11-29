@@ -13,6 +13,10 @@ def crafting_locations_enabled(world :"CasualtiesUnknownWorld") -> bool:
     return bool(world.options.Craftsanity.value != 3)
 def training_locations_enabled(world: "CasualtiesUnknownWorld") -> bool:
     return bool(world.options.TrainingLocations.value)
+def achievement_locations_enabled(world: "CasualtiesUnknownWorld") -> bool:
+    return bool(world.options.AchievementLocations.value != 1)
+def unreasonable_achievements_enabled(world: "CasualtiesUnknownWorld") -> bool:
+    return bool(world.options.AchievementLocations.value == 3)
 
 def get_total_locations(world: "CasualtiesUnknownWorld") -> int:
     total = 0
@@ -40,6 +44,10 @@ def is_valid_location(world: "CasualtiesUnknownWorld", name) -> bool:
         return False
     if not training_locations_enabled(world) and name in trainings:
         return False
+    if not achievement_locations_enabled(world) and name in normal_achievements:
+            return False
+    if not unreasonable_achievements_enabled(world) and name in unreasonable_achievements:
+            return False
     return True
 
 depth_locations = {
@@ -490,6 +498,50 @@ archipelago_items = {
     "CRIMSON ASCENT Item 18": LocData(22318717, "CRIMSON ASCENT"),
     "CRIMSON ASCENT Item 19": LocData(22318718, "CRIMSON ASCENT"),
     "CRIMSON ASCENT Item 20": LocData(22318719, "CRIMSON ASCENT")
+}
+normal_achievements = { # in order of the percentage of steam users that have the achievement (as of November 27th 2026)
+    "Expected Outcome": LocData(22318720, "Menu"),
+    "Wrong Way": LocData(22318721, "Menu"),
+    "Good as New": LocData(22318722, "Menu"),
+    "Lightfooted": LocData(22318723, "Menu"),
+    "Leukocyte Overflow": LocData(22318724, "Menu"),
+    "It Refused": LocData(22318725, "Menu"),
+    "Not a Care in the World": LocData(22318726, "Menu"),
+    "Reading Comprehension": LocData(22318727, "Menu"),
+    "Playing With Fire": LocData(22318728, "Menu"),
+    "Real Suck-Up": LocData(22318729, "Menu"),
+    "Consolation Prize": LocData(22318730, "Frozen Chasm"),
+    "Level One Breach": LocData(22318731, "Menu"),
+    "Hoarder": LocData(22318732, "Menu"),
+    "Millions to One": LocData(22318733, "Menu"),
+    "Transhumanist": LocData(22318734, "Menu"),
+    "Bright Idea": LocData(22318735, "Menu"),
+    "Survival Veteran": LocData(22318736, "Menu"),
+    "My Survival Over Yours": LocData(22318737, "Menu"),
+    "...": LocData(22318738, "Menu"),
+    "Heavy Metal": LocData(22318739, "Menu"),
+    "Express Route": LocData(22318740, "Dried Desert"),
+    "Graduate": LocData(22318741, "Menu"),
+    "Neural Enhancement": LocData(22318742, "Menu"),
+    "'Tis but a Scratch!": LocData(22318743, "Overgrown Depths")
+}
+unreasonable_achievements = {
+    "Cannon Fodder": LocData(22318744, "CRIMSON ASCENT"),
+    "Company's Best": LocData(22318745, "CRIMSON ASCENT"),
+    "Thermal Camoflague": LocData(22318746, "Frozen Chasm"),
+    "The Marksman": LocData(22318747, "CRIMSON ASCENT"),
+    "In and Out": LocData(22318748, "CRIMSON ASCENT"),
+    "Ain't That a Kick to the Head": LocData(22318749, "Wasteland"),
+    "Dead Man Walking": LocData(22318750, "Menu"),
+    "TOP OF THE FOOD CHAIN": LocData(22318751, "Overgrown Depths"),
+    "Company's Worst": LocData(22318752, "CRIMSON ASCENT"),
+    "The Cannibal": LocData(22318753, "CRIMSON ASCENT"),
+    "To Be Continued...": LocData(22318754, "CRIMSON ASCENT"),
+    "What Have I Done..?": LocData(22318755, "Menu"),
+    "Certainty of Steel": LocData(22318756, "Menu"),
+    "Center of Attention": LocData(22318757, "Crystaline Hollow"),
+    "Pacifist": LocData(22318758, "CRIMSON ASCENT")
+    # you cannot make me add Round and Round We Go...
 }
 skill_locations = {
     "STR Level 1": LocData(22318800, "Menu"),

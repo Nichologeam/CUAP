@@ -211,6 +211,19 @@ class TrainingLocations(Toggle):
     """
     display_name = "Trainingsanity"
 
+class AchievementLocations(Choice): # Global Steam Achivement ratings last updated November 27th
+    """
+    Places a location on each Steam achievement, excluding 'Round and Round We Go...'
+
+    Disabled: No locations will be added.
+    Reasonable: Excludes any achievement that less than 10% of Steam users have, along with any gotten from endings.
+    All: Every achievement is a location, including ones that may be placed beyond the slot's goal condition.
+    """
+    display_name = "Steam Achievements"
+    option_disabled = 1
+    option_reasonable = 2
+    option_all = 3
+
 class UnlockBrainchip(Choice):
     """
     If enabled, the Brainchip will become an item in the multiworld.
@@ -328,6 +341,7 @@ class CasualtiesUnknownOptions(PerGameCommonOptions):
     Craftsanity:           Craftsanity
     Skillsanity:           Skillsanity
     TrainingLocations:     TrainingLocations
+    AchievementLocations:  AchievementLocations
     UnlockBrainchip:       UnlockBrainchip
     UnlockSawians:         UnlockSawians
     StartingSawian:        StartingSawian
@@ -344,7 +358,7 @@ casualties_unknown_option_groups = [
     OptionGroup("Moodlesanity", [Moodlesanity, MoodlesanityExclusions]),
     OptionGroup("Recipes", [RandomizeCrafting, FreeSamples, Craftsanity]),
     OptionGroup("Other Items", [RandomizeMinigames, LimbUnlocks, UnlockBrainchip, UnlockSawians, StartingSawian]),
-    OptionGroup("Other Locations", [ArchipelagoItems, Skillsanity, TrainingLocations]),
+    OptionGroup("Other Locations", [ArchipelagoItems, Skillsanity, TrainingLocations, AchievementLocations]),
     OptionGroup("Traps", [TrapPercentage, TrapWeights]),
     OptionGroup("Cross-Game Interactions", [EnergyLink, SleepLink, Gifting])
 ]

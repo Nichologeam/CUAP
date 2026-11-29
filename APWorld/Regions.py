@@ -5,7 +5,7 @@ from .Types import CasualtiesUnknownLocation
 from .Locations import location_table, is_valid_location
 from .Types import build_recipe_rule
 from typing import TYPE_CHECKING
-from rule_builder.rules import Has, HasAny, HasAnyCount, HasAll, Or, True_
+from rule_builder.rules import Has, HasAny, HasAnyCount, HasAll, Or, True_, OptionFilter
 
 if TYPE_CHECKING:
     from . import CasualtiesUnknownWorld
@@ -270,6 +270,9 @@ def create_region(world: "CasualtiesUnknownWorld", name: str) -> Region:
                 continue
             rule = build_recipe_rule(key, recipe, world.recipe_data, world)
 
+        if key == "It Refused" and world.options.Moodlesanity.value != 1 and world.moodlesanity_excluded_locations.__contains__("Last stand"):
+            continue # Remove the achievement for getting a last stand if the moodle for it has been excluded
+        
         if world.options.Moodlesanity.value == 2:
             if key in world.questboard_order:
                 index = world.questboard_order.index(key)
@@ -398,6 +401,132 @@ def create_region(world: "CasualtiesUnknownWorld", name: str) -> Region:
                     if world.options.Skillsanity.value:
                         rule = rule & Has("Progressive RES", count = 6) & Has("Progressive STR", count = 6)
 
+        if key == "Graduate": # all of the above
+            if world.options.LimbUnlocks.value == 2: # by stats
+                 continue # A player could get too many progressive limbs, making this location impossible to check. remove it
+            elif world.options.LimbUnlocks.value == 3: # living last
+                rule = rule & HasAnyCount({
+                    "Progressive Thorax": 3,
+                    "Progressive Left Hand": 3
+                }) & HasAll(
+                    "Progressive Left Foot",
+                    "Progressive Right Foot",
+                    "Progressive Left Crus",
+                    "Progressive Right Crus",
+                    "Progressive Left Thigh",
+                    "Progressive Right Thigh"
+                )
+            if world.options.UnlockSawians.value:
+                rule = rule & Has("Sawian - Experiment")
+            if world.options.GoalRequirement.value in (2, 4, 5, 6):
+                rule = rule & Has("Progressive Layer", count = 2)
+            else:
+                rule = rule & HasAny(
+                    "Dried Desert Unlock",
+                    "Wasteland Unlock",
+                    "Overgrown Depths Unlock",
+                    "Frozen Chasm Unlock",
+                    "Fungal Pools Unlock",
+                    "Crystaline Hollow Unlock",
+                    "Geothermal Vents Unlock",
+                    "WHERE WE MUST REACH Unlock",
+                    "CRIMSON ASCENT Unlock"
+                )
+            if world.options.Skillsanity.value:
+                rule = rule & Has("Progressive STR", count = 7) & Has("Progressive RES", count = 6) & Has("Progressive INT", count = 16)
+            if world.options.RandomizeMinigames.value == 2:
+                rule = rule & Has("Minigames")
+            elif world.options.RandomizeMinigames.value == 3:
+                rule = rule & HasAll("Bandage Minigame", "AED Minigame", "Manual Defibrilation Minigame", "Dislocation Minigame")
+            if world.options.RandomizeRecipes.value:
+                rule = rule & HasAll(
+                    "Foliage rope Recipe",
+                    "Canvas Recipe",
+                    "Foliage bag Recipe",
+                    "Ripped dressing Recipe",
+                    "Dressing Recipe",
+                    "Flimsy knife Recipe",
+                    "Wood cube Recipe",
+                    "Sterilized dressing Recipe",
+                    "Antiseptic Recipe",
+                    "Machete Recipe",
+                    "Scrap panel Recipe",
+                    "Scrap cube Recipe",
+                    "Crude cleaver Recipe",
+                    "Stick Recipe",
+                    "Nails Recipe",
+                    "Canteen Recipe",
+                    "Campfire Recipe",
+                    "Firestarter Recipe",
+                    "Water Recipe",
+                    "Pemmican Recipe",
+                    "Fat Recipe",
+                    "Mini laser drill Recipe",
+                    "Titanium sheet Recipe",
+                    "Flexiglass Recipe",
+                    "Bundle of wires Recipe",
+                    "Circuit board Recipe",
+                    "Flashlight Recipe",
+                    "Titanium slab Recipe",
+                    "Processed copper Recipe",
+                    "Scrap tube Recipe",
+                    "Lightbulb Recipe",
+                    "Small battery Recipe"
+                ) & HasAny("Bio-chem fluid (from Glowplant) Recipe", "Bio-chem fluid (from Lumalgae) Recipe")
+        
+        if key == "Reading Comprehension" and world.options.RandomizeRecipes.value:
+            rule = Has("Small battery Recipe", "Processed copper Recipe") & HasAny("Bio-chem fluid Recipe (from Glowplant)", "Bio-chem fluid Recipe (from Lumalgae)")
+            if world.options.Skillsanity.value:
+                rule = rule & Has("Progressive INT", count = 11)
+
+        if key in ("Level One Breach", "Cannon Fodder") and world.UnlockSawians.value:
+            rule = Has("Sawian - Experiment")
+
+        if key == "The Marksman" and world.UnlockSawians.value:
+            rule = Has("Sawian - Milky")
+
+        if key == "The Cannibal" and world.UnlockSawians.value:
+            rule = Has("Sawian - Dune")
+
+        if key in ("Company's Worst", "Pacifist"):
+            rule = Has("Casing Recipe", options=[OptionFilter(world.options.RandomizeCrafting, 1)], filtered_resolution = True) & HasAny("5.56 round Recipe", "9mm round Recipe", "12-Gauge buckshot Recipe", options=[OptionFilter(world.options.RandomizeCrafting, 1)], filtered_resolution = True) & Has("Progressive INT", count = 12, options=[OptionFilter(world.options.Skillsanity, 1)], filtered_resolution = True)
+
+        if key == "To Be Continued..." and world.options.Skillsanity.value:
+            rule = Has("Progressive INT", count = 18)
+
+        if key == "Express Route":
+            if world.options.RandomizeRecipes.value:
+                rule = HasAll("Drill repair kit Recipe", "Nails Recipe", "Bundle of wires Recipe", "Scrap panel Recipe")
+            if world.options.Skillsanity.value:
+                rule = rule & Has("Progressive INT", count = 9)
+
+        if key == "Heavy Metal":
+            if world.options.GoalRequirement.value in (2, 4, 5, 6):
+                rule = rule & Has("Progressive Layer", count = 4)
+            else:
+                rule = rule & HasAny(
+                    "Overgrown Depths Unlock",
+                    "Frozen Chasm Unlock",
+                    "Fungal Pools Unlock",
+                    "Crystaline Hollow Unlock",
+                    "Geothermal Vents Unlock",
+                    "WHERE WE MUST REACH Unlock",
+                    "CRIMSON ASCENT Unlock"
+                )
+            if world.options.RandomizeRecipes.value:
+                rule = rule & HasAny("Bio-chem fluid (from Glowplant) Recipe", "Bio-chem fluid (from Lumalgae) Recipe")
+            if world.options.Skillsanity.value:
+                rule = rule & Has("Progressive INT", count = 15)
+
+        if key == "Survival Veteran" and world.options.Skillsanity.value:
+            rule = Has("Progressive STR", count = 16) & Has("Progressive RES", count = 16) & Has("Progressive INT", count = 16)
+
+        if key == "Dead Man Walking" and world.options.RandomizeMinigames != 1:
+            if world.options.RandomizeMinigames == 2:
+                rule = Has("Minigames")
+            else:
+                rule = HasAny("AED Minigame", "Manual Defibrilation Minigame") | Has("Syringe Minigame")
+        
         if key in brainchip_needed_moodles:
             if world.options.UnlockBrainchip.value == 2: # as item
                 brainchip_rule = Has("Brainchip")
@@ -451,8 +580,8 @@ def create_region(world: "CasualtiesUnknownWorld", name: str) -> Region:
             else: # If recipes are randomized
                 hearing_loss_rule = (
                     # Either the player can make the Drill Repair Kit
-                    (HasAll("Drill repair kit Recipe", "Nails Recipe", "Bundle of wires Recipe", "Scrap panel Recipe"))
-                    # Or they have direct access to the Wasteland layer
+                    (HasAll("Drill repair kit Recipe", "Nails Recipe", "Bundle of wires Recipe", "Scrap panel Recipe") & Has("Progressive INT", count = 9, options=[OptionFilter(world.options.Skillsanity, 1)], filtered_resolution = True))
+                    # Or they have direct access to the Wasteland/WWMR layers
                     | (HasAny("Wasteland Unlock", "WHERE WE MUST REACH Unlock") | Has("Progressive Layer", count = 3))
                 )
             rule = rule & hearing_loss_rule
