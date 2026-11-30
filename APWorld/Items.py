@@ -116,7 +116,7 @@ def create_itempool(world: "CasualtiesUnknownWorld") -> list["CasualtiesUnknownI
             pool.append(create_item(world, "Depth Extender"))
 
     # --- Layer Unlocks ---
-    if world.options.GoalRequirement != 2:
+    if world.options.GoalRequirement in (1, 3):
         starting_layer_name = layer_type_to_name[LayerType(world.options.StartingLayer)]
         for layer_name in layers.keys():
             if layer_name != starting_layer_name:
