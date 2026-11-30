@@ -3,6 +3,7 @@ import math
 from BaseClasses import Region
 from .Types import CasualtiesUnknownLocation
 from .Locations import location_table, is_valid_location
+from .Options import RandomizeCrafting, Skillsanity
 from .Types import build_recipe_rule
 from typing import TYPE_CHECKING
 from rule_builder.rules import Has, HasAny, HasAnyCount, HasAll, Or, True_, OptionFilter
@@ -475,21 +476,21 @@ def create_region(world: "CasualtiesUnknownWorld", name: str) -> Region:
                 ) & HasAny("Bio-chem fluid (from Glowplant) Recipe", "Bio-chem fluid (from Lumalgae) Recipe")
         
         if key == "Reading Comprehension" and world.options.RandomizeRecipes.value:
-            rule = Has("Small battery Recipe", "Processed copper Recipe") & HasAny("Bio-chem fluid Recipe (from Glowplant)", "Bio-chem fluid Recipe (from Lumalgae)")
+            rule = HasAll("Small battery Recipe", "Processed copper Recipe") & HasAny("Bio-chem fluid (from Glowplant) Recipe", "Bio-chem fluid (from Lumalgae) Recipe")
             if world.options.Skillsanity.value:
                 rule = rule & Has("Progressive INT", count = 11)
 
-        if key in ("Level One Breach", "Cannon Fodder") and world.UnlockSawians.value:
+        if key in ("Level One Breach", "Cannon Fodder") and world.options.UnlockSawians.value:
             rule = Has("Sawian - Experiment")
 
-        if key == "The Marksman" and world.UnlockSawians.value:
+        if key == "The Marksman" and world.options.UnlockSawians.value:
             rule = Has("Sawian - Milky")
 
-        if key == "The Cannibal" and world.UnlockSawians.value:
+        if key == "The Cannibal" and world.options.UnlockSawians.value:
             rule = Has("Sawian - Dune")
 
         if key in ("Company's Worst", "Pacifist"):
-            rule = Has("Casing Recipe", options=[OptionFilter(world.options.RandomizeCrafting, 1)], filtered_resolution = True) & HasAny("5.56 round Recipe", "9mm round Recipe", "12-Gauge buckshot Recipe", options=[OptionFilter(world.options.RandomizeCrafting, 1)], filtered_resolution = True) & Has("Progressive INT", count = 12, options=[OptionFilter(world.options.Skillsanity, 1)], filtered_resolution = True)
+            rule = Has("Casing Recipe", options=[OptionFilter(RandomizeCrafting, 1)], filtered_resolution = True) & HasAny("5.56 round Recipe", "9mm round Recipe", "12-Gauge buckshot Recipe", options=[OptionFilter(RandomizeCrafting, 1)], filtered_resolution = True) & Has("Progressive INT", count = 12, options=[OptionFilter(Skillsanity, 1)], filtered_resolution = True)
 
         if key == "To Be Continued..." and world.options.Skillsanity.value:
             rule = Has("Progressive INT", count = 18)
@@ -521,8 +522,8 @@ def create_region(world: "CasualtiesUnknownWorld", name: str) -> Region:
         if key == "Survival Veteran" and world.options.Skillsanity.value:
             rule = Has("Progressive STR", count = 16) & Has("Progressive RES", count = 16) & Has("Progressive INT", count = 16)
 
-        if key == "Dead Man Walking" and world.options.RandomizeMinigames != 1:
-            if world.options.RandomizeMinigames == 2:
+        if key == "Dead Man Walking" and world.options.RandomizeMinigames.value != 1:
+            if world.options.RandomizeMinigames.value == 2:
                 rule = Has("Minigames")
             else:
                 rule = HasAny("AED Minigame", "Manual Defibrilation Minigame") | Has("Syringe Minigame")
@@ -580,7 +581,7 @@ def create_region(world: "CasualtiesUnknownWorld", name: str) -> Region:
             else: # If recipes are randomized
                 hearing_loss_rule = (
                     # Either the player can make the Drill Repair Kit
-                    (HasAll("Drill repair kit Recipe", "Nails Recipe", "Bundle of wires Recipe", "Scrap panel Recipe") & Has("Progressive INT", count = 9, options=[OptionFilter(world.options.Skillsanity, 1)], filtered_resolution = True))
+                    (HasAll("Drill repair kit Recipe", "Nails Recipe", "Bundle of wires Recipe", "Scrap panel Recipe") & Has("Progressive INT", count = 9, options=[OptionFilter(Skillsanity, 1)], filtered_resolution = True))
                     # Or they have direct access to the Wasteland/WWMR layers
                     | (HasAny("Wasteland Unlock", "WHERE WE MUST REACH Unlock") | Has("Progressive Layer", count = 3))
                 )

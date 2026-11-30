@@ -223,6 +223,7 @@ class AchievementLocations(Choice): # Global Steam Achivement ratings last updat
     option_disabled = 1
     option_reasonable = 2
     option_all = 3
+    default = 1
 
 class UnlockBrainchip(Choice):
     """

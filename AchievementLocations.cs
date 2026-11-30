@@ -9,7 +9,7 @@ class AchievementLocationChecker
     static void Prefix(string type, bool force = false)
     {
         Startup.Logger.LogMessage($"Achievement with ID {type} completed.");
-        if ((!force && WorldGeneration.world && WorldGeneration.world.biomeOverride == WorldGeneration.OverrideSceneType.Tutorial))
+        if (!force && WorldGeneration.world && WorldGeneration.world.biomeOverride == WorldGeneration.OverrideSceneType.Tutorial)
         {
             Startup.Logger.LogMessage("Achievement cannot be checked due to not passing vanilla achievement restrictions.");
             return;

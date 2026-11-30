@@ -45,9 +45,9 @@ def is_valid_location(world: "CasualtiesUnknownWorld", name) -> bool:
     if not training_locations_enabled(world) and name in trainings:
         return False
     if not achievement_locations_enabled(world) and name in normal_achievements:
-            return False
+        return False
     if not unreasonable_achievements_enabled(world) and name in unreasonable_achievements:
-            return False
+        return False
     return True
 
 depth_locations = {
@@ -528,7 +528,7 @@ normal_achievements = { # in order of the percentage of steam users that have th
 unreasonable_achievements = {
     "Cannon Fodder": LocData(22318744, "CRIMSON ASCENT"),
     "Company's Best": LocData(22318745, "CRIMSON ASCENT"),
-    "Thermal Camoflague": LocData(22318746, "Frozen Chasm"),
+    "Thermal Camouflague": LocData(22318746, "Frozen Chasm"),
     "The Marksman": LocData(22318747, "CRIMSON ASCENT"),
     "In and Out": LocData(22318748, "CRIMSON ASCENT"),
     "Ain't That a Kick to the Head": LocData(22318749, "Wasteland"),
@@ -741,6 +741,8 @@ location_table = {
     **depth_locations,
     **moodlesanity_locations,
     **archipelago_items,
+    **normal_achievements,
+    **unreasonable_achievements,
     **skill_locations,
     **crafting_locations,
     **trainings
