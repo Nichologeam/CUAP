@@ -42,9 +42,9 @@ This method is more hands-on, but you don't have to download anything more than 
       - The bottom textbox is the server's password
 4. Upon connecting, the game's console (assigned to ~ on QWERTY keyboards) can be used as a text client. See the section below for more info
 5. If anything goes wrong while playing, please let me know. You can contact me...
-	- In the AP After Dark Discord in the Casualties: Unknown thread in #future-game-design
-	- In the Target Planet Discord in the C:U Multiworld Randomizer (Archipelago) thread in #art
-    - In the Casualties Unknown Modding Community Discord in the C:U Multiworld Randomizer (Archipelago) thread in #public-creations
+	- In the Archipelago Discord in the Casualties: Unknown thread in #custom-games
+	- In the Target Planet Discord in the Casualties: Archipelago (Multiworld Randomizer) thread in #cu-modding
+    - In the Casualties Unknown Modding Community Discord in the Casualties: Archipelago (Multiworld Randomizer) thread in #public-creations
 
 # **In-game Text Client**
 The in-game debug console now has various new Archipelago-related commands. You can open the in-game debug console with ~
