@@ -22,6 +22,13 @@ public class Startup : BaseUnityPlugin
 {
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     private static extern bool SetWindowText(IntPtr hWnd, string lpString);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern int MessageBox(
+        System.IntPtr hWnd,
+        string text,
+        string caption,
+        uint type
+    );
     public static new ManualLogSource Logger;
     public static ArchipelagoSession Client;
     public static string CUAPVersion = "v0.14.1";
@@ -53,6 +60,27 @@ public class Startup : BaseUnityPlugin
         Logger.LogMessage("Change the 'Type' option (second one) from 'Application' to 'MonoBehaviour',");
         Logger.LogMessage("Save the file and restart Casualties: Unknown.");
         Logger.LogMessage("If the mod has no issues booting, ignore these instructions.");
+        if (SystemInfo.operatingSystemFamily == OperatingSystemFamily.Windows)
+        {
+            if (PlayerPrefs.GetInt("CUAP_WorkaroundPopupShown") != 1)
+            {
+                PlayerPrefs.SetInt("CUAP_WorkaroundPopupShown", 1);
+                MessageBox(IntPtr.Zero,
+                    """
+                    The Casualties: Archipelago mod may not work on certain hardware without a workaround.
+                    If the mod does not appear to be working, follow these steps:
+                    
+                    Go to 'BepInEx/config' and open the BepInEx.cfg file in a text editor.
+                    Scroll down to the bottom, to the 'Preloader.Entrypoint' section.
+                    Change the 'Type' option (second one) from 'Application' to 'MonoBehaviour'.
+                    Save the file and restart Casualties: Unknown.
+
+                    This message popup will only appear once.
+                    These instructions have also been printed to the BepInEx log.
+                    """,
+                    "Casualties: Archipelago", 0x30);
+            }
+        }
         StartCoroutine(InitWhenSceneExists());
     }
     private void Init()
