@@ -72,57 +72,59 @@ def create_regions(world: "CasualtiesUnknownWorld"):
             world.set_rule(entrance, True_())
         else:
             world.set_rule(entrance, Has("Overgrown Depths Unlock"))
-
-    entrance = next(e for e in menu.exits if e.name == "Menu -> Frozen Chasm")
-    if world.options.GoalRequirement.value in (4, 5, 6):
-        world.set_rule(entrance, Has("Progressive Layer", count = 5))
-    else:
-        if starting_layer == 6:
-            world.set_rule(entrance, True_())
+    
+    if world.options.GoalRequirement.value != 2: # everything past OD doesn't exist on an Escape Overgrown run
+        entrance = next(e for e in menu.exits if e.name == "Menu -> Frozen Chasm")
+        if world.options.GoalRequirement.value in (4, 5, 6):
+            world.set_rule(entrance, Has("Progressive Layer", count = 5))
         else:
-            world.set_rule(entrance, Has("Frozen Chasm Unlock"))
+            if starting_layer == 6:
+                world.set_rule(entrance, True_())
+            else:
+                world.set_rule(entrance, Has("Frozen Chasm Unlock"))
 
-    entrance = next(e for e in menu.exits if e.name == "Menu -> Fungal Pools")
-    if world.options.GoalRequirement.value in (4, 5, 6):
-        world.set_rule(entrance, Has("Progressive Layer", count = 6))
-    else:
-        if starting_layer == 7:
-            world.set_rule(entrance, True_())
+        entrance = next(e for e in menu.exits if e.name == "Menu -> Fungal Pools")
+        if world.options.GoalRequirement.value in (4, 5, 6):
+            world.set_rule(entrance, Has("Progressive Layer", count = 6))
         else:
-            world.set_rule(entrance, Has("Fungal Pools Unlock"))
+            if starting_layer == 7:
+                world.set_rule(entrance, True_())
+            else:
+                world.set_rule(entrance, Has("Fungal Pools Unlock"))
 
-    entrance = next(e for e in menu.exits if e.name == "Menu -> Crystaline Hollow")
-    if world.options.GoalRequirement.value in (4, 5, 6):
-        world.set_rule(entrance, Has("Progressive Layer", count = 7))
-    else:
-        if starting_layer == 8:
-            world.set_rule(entrance, True_())
+        entrance = next(e for e in menu.exits if e.name == "Menu -> Crystaline Hollow")
+        if world.options.GoalRequirement.value in (4, 5, 6):
+            world.set_rule(entrance, Has("Progressive Layer", count = 7))
         else:
-            world.set_rule(entrance, Has("Crystaline Hollow Unlock"))
+            if starting_layer == 8:
+                world.set_rule(entrance, True_())
+            else:
+                world.set_rule(entrance, Has("Crystaline Hollow Unlock"))
 
-    entrance = next(e for e in menu.exits if e.name == "Menu -> Geothermal Vents")
-    if world.options.GoalRequirement.value in (4, 5, 6):
-        world.set_rule(entrance, Has("Progressive Layer", count = 8))
-    else:
-        if starting_layer == 9:
-            world.set_rule(entrance, True_())
+        entrance = next(e for e in menu.exits if e.name == "Menu -> Geothermal Vents")
+        if world.options.GoalRequirement.value in (4, 5, 6):
+            world.set_rule(entrance, Has("Progressive Layer", count = 8))
         else:
-            world.set_rule(entrance, Has("Geothermal Vents Unlock"))
+            if starting_layer == 9:
+                world.set_rule(entrance, True_())
+            else:
+                world.set_rule(entrance, Has("Geothermal Vents Unlock"))
 
-    entrance = next(e for e in menu.exits if e.name == "Menu -> WHERE WE MUST REACH")
-    if world.options.GoalRequirement.value in (4, 5, 6):
-        world.set_rule(entrance, Has("Progressive Layer", count = 9))
-    else: # It's not possible to have WWMR as a starting layer
-        world.set_rule(entrance, Has("WHERE WE MUST REACH Unlock"))
-
-    entrance = next(e for e in menu.exits if e.name == "Menu -> CRIMSON ASCENT")
-    if world.options.GoalRequirement.value in (4, 5, 6):
-        if world.options.AscentUnlockMode.value == 1:
+        entrance = next(e for e in menu.exits if e.name == "Menu -> WHERE WE MUST REACH")
+        if world.options.GoalRequirement.value in (4, 5, 6):
             world.set_rule(entrance, Has("Progressive Layer", count = 9))
-        if world.options.AscentUnlockMode.value == 2:
-            world.set_rule(entrance, Has("Progressive Layer", count = 10)) # extra progressive layer
-    else:
-        world.set_rule(entrance, Has("CRIMSON ASCENT Unlock"))
+        else: # It's not possible to have WWMR as a starting layer
+            world.set_rule(entrance, Has("WHERE WE MUST REACH Unlock"))
+
+        entrance = next(e for e in menu.exits if e.name == "Menu -> CRIMSON ASCENT")
+        if world.options.GoalRequirement.value in (4, 5, 6):
+            if world.options.AscentUnlockMode.value == 1:
+                world.set_rule(entrance, Has("Progressive Layer", count = 9))
+            if world.options.AscentUnlockMode.value == 2:
+                world.set_rule(entrance, Has("Progressive Layer", count = 10)) # extra progressive layer
+        else:
+            world.set_rule(entrance, Has("CRIMSON ASCENT Unlock"))
+    
 
 def create_region(world: "CasualtiesUnknownWorld", name: str) -> Region:
     if world.options.GoalRequirement.value in (2, 3):
@@ -270,6 +272,8 @@ def create_region(world: "CasualtiesUnknownWorld", name: str) -> Region:
             if recipe.get("impossible"):
                 continue
             rule = build_recipe_rule(key, recipe, world.recipe_data, world)
+            if rule == "impossible":
+                continue
 
         if key == "It Refused" and world.options.Moodlesanity.value != 1 and world.moodlesanity_excluded_locations.__contains__("Last stand"):
             continue # Remove the achievement for getting a last stand if the moodle for it has been excluded

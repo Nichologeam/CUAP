@@ -145,6 +145,9 @@ def build_recipe_rule(recipe_name: str, recipe: dict, data: dict, world, stack=N
         if layers:
             min_layer = min(layers)
 
+            if world.options.GoalRequirement.value == 2 and min_layer > 5:
+                return "impossible"
+
             if world.options.GoalRequirement.value in (2, 4, 5, 6):
                 # Progressive layers mode
                 required = max(0, min_layer - 1)
