@@ -15,6 +15,11 @@ To use this mod on the Steam Demo version, use mod version v0.12.3 on the Steam 
 4. Download and install the client mod by extracting the CUAPClientModx.x.x.zip folder into the newly created Plugins folder
 	- If done correctly, a CUAP folder should appear (not CUAPClientModx.x.x)
 
+**Note**: This mod doesn't work on some hardware configurations with default BepInEx settings. I do not know the reason for this, but there is a workaround.
+Open `BepInEx/config/bepinex.cfg` and scroll down to the bottom. Change the Type setting in the `Preloader.Entrypoint` section to "MonoBehaviour". Make sure you include the U.
+<img width="1315" height="432" alt="740090776-708b2871-ffda-42a3-99a9-8d7fd3fb5812" src="https://github.com/user-attachments/assets/02d97088-14a1-413f-8505-50f9058a5f87" />
+
+
 # **Creating Your .yaml Settings**
 There are two ways to edit your .yaml file, and what you pick comes down to convenience.
 ### **Through Archipelago**
