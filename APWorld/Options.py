@@ -164,7 +164,7 @@ class LimbUnlocks(Choice):
 class RandomizeCrafting(Toggle):
     """
     If Recipes should be randomized.
-    If enabled, 136 of the 137 Recipes become items to recieve.
+    If enabled, 139 of the 140 Recipes become items to recieve.
     The M.E.R.C. scarf Recipe will remain in its vanilla location.
     Blueprints will still spawn, but will only give INT experience (unless Archipelago Items is above 0).
     """
@@ -184,8 +184,8 @@ class Craftsanity(Choice):
     Will be sphere 1 without additional options like Skillsanity and Randomize Recipes.
     Note: **Item qualities required for crafting are not considered in logic.**
     
-    True: Adds 137 locations for all recipes.
-    Exclude M.E.R.C. scarf: Adds 136 locations. The M.E.R.C. scarf will not have a location.
+    True: Adds 140 locations for all recipes.
+    Exclude M.E.R.C. scarf: Adds 139 locations. The M.E.R.C. scarf will not have a location.
     False: No crafting recipes will have locations.
     """
     display_name = "Craftsanity"

@@ -727,7 +727,10 @@ crafting_locations = {
     "Craftsanity - Peg limb": LocData(22319033, "Menu"),
     "Craftsanity - Steel prosthesis": LocData(22319034, "Menu"),
     "Craftsanity - P.E.O. limb": LocData(22319035, "Menu"),
-	"Craftsanity - Climbing rope": LocData(22319036, "Menu")
+	"Craftsanity - Climbing rope": LocData(22319036, "Menu"),
+    "Craftsanity - Flare": LocData(22319037, "Menu"),
+    "Craftsanity - Cooked animal flesh": LocData(22319038, "Menu"),
+	"Craftsanity - Open stone fruit": LocData(22319039, "Menu")
 }
 
 trainings = {

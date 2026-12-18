@@ -183,7 +183,10 @@ public class CraftingChecks : MonoBehaviour
         {"Peg limb Recipe","peglimb"},
         {"Steel prosthesis Recipe","steelprosthesis"},
         {"P.E.O. limb Recipe","peo"},
-        {"Climbing rope Recipe","climbingrope"}
+        {"Climbing rope Recipe","climbingrope"},
+        {"Flare Recipe", "flare"},
+        {"Cooked animal flesh Recipe", "cookedanimalflesh"},
+        {"Open stone fruit Recipe", "stonefruitopen"}
     };
     private static Dictionary<string, int> RecipeToINTRequirement = new Dictionary<string, int>()
     {
@@ -323,7 +326,10 @@ public class CraftingChecks : MonoBehaviour
         {"Peg limb Recipe",7},
         {"Steel prosthesis Recipe",11},
         {"P.E.O. limb Recipe",16},
-        {"Climbing rope Recipe",7}
+        {"Climbing rope Recipe",7},
+        {"Flare Recipe", 11},
+        {"Cooked animal flesh Recipe", 1},
+        {"Open stone fruit Recipe", 1}
     };
     private static List<string> CheckNameToRecipeID = new List<string>()
     {   // Same order as items.py, and the internal recipe order in-game
@@ -464,6 +470,9 @@ public class CraftingChecks : MonoBehaviour
         "Steel prosthesis Recipe",
         "P.E.O. limb Recipe",
         "Climbing rope Recipe",
+        "Flare Recipe",
+        "Cooked animal flesh Recipe",
+        "Open stone fruit Recipe"
     };
     public static Dictionary<int, bool> RecipeCraftedBefore = new Dictionary<int, bool>();
 

@@ -365,7 +365,10 @@ recipes = { # In the order of the game's internal recipe list
     "Peg limb Recipe": ItemData(22318233, ItemClassification.useful),
     "Steel prosthesis Recipe": ItemData(22318234, ItemClassification.useful),
     "P.E.O. limb Recipe": ItemData(22318235, ItemClassification.useful),
-    "Climbing rope Recipe": ItemData(22318236, ItemClassification.useful)
+    "Climbing rope Recipe": ItemData(22318236, ItemClassification.useful),
+    "Flare Recipe": ItemData(22318234, ItemClassification.useful),
+    "Cooked animal flesh Recipe": ItemData(22318235, ItemClassification.useful),
+    "Open stone fruit Recipe": ItemData(22318236, ItemClassification.useful)
 }
 
 skills = {
